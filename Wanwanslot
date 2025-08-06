@@ -1,0 +1,225 @@
+/wanwanslot/
+│
+├── index.html         (Halaman utama)
+├── login.html         (Halaman login)
+├── register.html      (Halaman daftar)
+├── style.css          (CSS terpisah)
+└── script.js          (JavaScript sederhana)
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #121212;
+    color: #eee;
+    margin: 0;
+    padding: 0;
+}
+header {
+    background: #d62828;
+    padding: 20px;
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: white;
+}
+nav {
+    background: #2a2a2a;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+}
+nav a {
+    color: #eee;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+nav a:hover {
+    color: #f94a4a;
+}
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+h2 {
+    color: #d62828;
+    text-align: center;
+    margin-bottom: 25px;
+}
+.slot-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+    gap: 25px;
+}
+.slot-item {
+    background: #222;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 15px rgba(214, 40, 40, 0.5);
+    transition: transform 0.3s ease;
+}
+.slot-item:hover {
+    transform: scale(1.05);
+}
+.slot-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #f9f9f9;
+}
+.slot-provider {
+    font-style: italic;
+    color: #bbb;
+    margin-bottom: 10px;
+}
+.slot-rtp {
+    font-weight: 600;
+    color: #d6d628;
+}
+.btn-play, .btn-submit {
+    display: inline-block;
+    background: #d62828;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+.btn-play:hover, .btn-submit:hover {
+    background: #a22222;
+}
+form {
+    background: #222;
+    padding: 25px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+form input[type="text"], form input[type="password"], form input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+}
+.error-msg {
+    color: #ff4c4c;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+footer {
+    background: #2a2a2a;
+    color: #ccc;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+// Validasi form login dan register
+function validateLogin() {
+    const user = document.getElementById('username').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    if (!user || !pass) {
+        alert("Username dan password harus diisi!");
+        return false;
+    }
+    return true;
+}
+
+function validateRegister() {
+    const user = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    const pass2 = document.getElementById('password2').value.trim();
+
+    if (!user || !email || !pass || !pass2) {
+        alert("Semua field harus diisi!");
+        return false;
+    }
+    if (pass !== pass2) {
+        alert("Password dan konfirmasi password tidak sama!");
+        return false;
+    }
+    // Email simple check
+    if (!email.includes('@') || !email.includes('.')) {
+        alert("Email tidak valid!");
+        return false;
+    }
+    return true;
+}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WANWANSlot - Situs Slot Online Terpercaya</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>WANWANSlot</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Daftar</a>
+    <a href="#promo">Promo</a>
+    <a href="#contact">Kontak</a>
+</nav>
+
+<div class="container">
+
+    <section id="slot-games">
+        <h2>Game Slot Populer</h2>
+        <div class="slot-list">
+            <div class="slot-item">
+                <div class="slot-title">Gates of Olympus</div>
+                <div class="slot-provider">Pragmatic Play</div>
+                <div class="slot-rtp">RTP: 96.50%</div>
+                <a href="https://t.ly/wanwantoto" class="btn-play" target="_blank" rel="noopener">Main Sekarang</a>
+            </div>
+            <div class="slot-item">
+                <div class="slot-title">Sweet Bonanza</div>
+                <div class="slot-provider">Pragmatic Play</div>
+                <div class="slot-rtp">RTP: 96.48%</div>
+                <a href="https://t.ly/wanwantoto" class="btn-play" target="_blank" rel="noopener">Main Sekarang</a>
+            </div>
+            <div class="slot-item">
+                <div class="slot-title">Mahjong Ways 2</div>
+                <div class="slot-provider">PG Soft</div>
+                <div class="slot-rtp">RTP: 96.95%</div>
+                <a href="https://t.ly/wanwantoto" class="btn-play" target="_blank" rel="noopener">Main Sekarang</a>
+            </div>
+            <div class="slot-item">
+                <div class="slot-title">Koi Gate</div>
+                <div class="slot-provider">Habanero</div>
+                <div class="slot-rtp">RTP: 97.30%</div>
+                <a href="https://t.ly/wanwantoto" class="btn-play" target="_blank" rel="noopener">Main Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="promo" style="margin-top:50px;">
+        <h2>Promo Menarik</h2>
+        <p style="text-align:center; font-size:1.2rem; max-width:600px; margin: 0 auto;">
+            🎁 Daftar sekarang dan dapatkan BONUS NEW MEMBER 100%!<br />
+            💸 Minimal deposit hanya 10.000 rupiah.<br />
+            🚀 Nikmati RTP tinggi dan kemenangan besar setiap hari!
+        </p>
+    </section>
+
+    <section id="contact" style="margin-top:50px; margin-bottom:50px;">
+        <h2>Kontak Kami</h2>
+        <p style="text-align:center; max-width:500px; margin: 0 auto; font-size:1rem;">
+            📞 WhatsApp: <a href="https://wa.me/6287740871625" target="_blank" rel="noopener" style="color:#d62828;">+62 877-4087-1625
